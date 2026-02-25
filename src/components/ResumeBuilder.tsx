@@ -391,8 +391,8 @@ export default function ResumeBuilder() {
 
             {/* ── DOWNLOAD ── */}
             <div style={{ textAlign: 'center', paddingTop: '1.5rem', paddingBottom: '1rem' }} className="reveal">
-                <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center' }}>
-                    <div style={{ flex: 1, maxWidth: '240px' }}>
+                <div className="download-buttons-wrapper">
+                    <div className="download-btn-container">
                         <button className="pu-download-btn" style={{ width: '100%' }} onClick={handleDownloadDocx} disabled={generating !== null}>
                             <Download size={16} />
                             {generating === 'docx' ? 'Generating…' : 'Download Word'}
@@ -402,7 +402,7 @@ export default function ResumeBuilder() {
                             <span style={{ color: '#F59E0B' }}>Lower ATS compatibility</span>
                         </p>
                     </div>
-                    <div style={{ flex: 1, maxWidth: '240px' }}>
+                    <div className="download-btn-container">
                         <button className="pu-download-btn" onClick={handleDownloadPdf} disabled={generating !== null} style={{ backgroundColor: '#EF4444', width: '100%' }}>
                             <Download size={16} />
                             {generating === 'pdf' ? 'Generating…' : 'Download PDF'}
