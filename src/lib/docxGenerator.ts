@@ -106,13 +106,37 @@ export async function generateDocx(data: ResumeData): Promise<void> {
         }),
     ];
 
+    // Detect photo dimensions to prevent stretching
+    let photoWidth = 99;
+    let photoHeight = 127; // Default fallback ratio
+    if (personalInfo.photoBuffer) {
+        try {
+            const blob = new Blob([personalInfo.photoBuffer]);
+            const url = URL.createObjectURL(blob);
+            const dimensions = await new Promise<{ w: number, h: number }>((resolve) => {
+                const img = new Image();
+                img.onload = () => resolve({ w: img.width, h: img.height });
+                img.onerror = () => resolve({ w: 99, h: 127 });
+                img.src = url;
+            });
+            URL.revokeObjectURL(url);
+
+            // We want fixed width of 99, so we calculate proportional height
+            if (dimensions.w > 0) {
+                photoHeight = Math.round((dimensions.h / dimensions.w) * photoWidth);
+            }
+        } catch (e) {
+            console.error("Failed to read image dimensions", e);
+        }
+    }
+
     const rightChildren: Paragraph[] = [
         personalInfo.photoBuffer
             ? new Paragraph({
                 children: [
                     new ImageRun({
                         data: personalInfo.photoBuffer,
-                        transformation: { width: 99, height: 127 },
+                        transformation: { width: photoWidth, height: photoHeight },
                         type: 'jpg',
                     }),
                 ],
@@ -149,7 +173,7 @@ export async function generateDocx(data: ResumeData): Promise<void> {
     const summarySection: Paragraph[] = [
         sectionHeading('Summary'),
         new Paragraph({
-            children: [new TextRun({ text: summary || '', size: 20, font: CAMBRIA })],
+            children: [new TextRun({ text: summary || '', size: 20, font: CALIBRI })],
             spacing: { after: 97 },
             indent: { left: 10, right: 63 },
         }),
@@ -174,7 +198,7 @@ export async function generateDocx(data: ResumeData): Promise<void> {
         if (edu.score) {
             educationSection.push(
                 new Paragraph({
-                    children: [new TextRun({ text: `CGPA/Percentage: ${edu.score}`, size: 20, font: CAMBRIA })],
+                    children: [new TextRun({ text: `CGPA/Percentage: ${edu.score}`, size: 20, font: CALIBRI })],
                     spacing: { after: 80 },
                     indent: { left: 19 },
                 })
@@ -190,7 +214,7 @@ export async function generateDocx(data: ResumeData): Promise<void> {
             new Paragraph({
                 children: [
                     new TextRun({ text: `${skill.category}: `, bold: true, size: 20, font: CAMBRIA }),
-                    new TextRun({ text: skill.items || '', size: 20, font: CAMBRIA }),
+                    new TextRun({ text: skill.items || '', size: 20, font: CALIBRI }),
                 ],
                 spacing: { after: 39 },
             })
@@ -219,7 +243,7 @@ export async function generateDocx(data: ResumeData): Promise<void> {
             projectsSection.push(
                 new Paragraph({
                     bullet: { level: 0 },
-                    children: [new TextRun({ text: bullet, size: 20, font: CAMBRIA })],
+                    children: [new TextRun({ text: bullet, size: 20, font: CALIBRI })],
                     spacing: { after: 60 },
                     indent: { left: 719, hanging: 360 },
                 })
@@ -235,7 +259,7 @@ export async function generateDocx(data: ResumeData): Promise<void> {
         certSection.push(
             new Paragraph({
                 bullet: { level: 0 },
-                children: [new TextRun({ text: cert, size: 20, font: CAMBRIA })],
+                children: [new TextRun({ text: cert, size: 20, font: CALIBRI })],
                 spacing: { after: 40 },
             })
         );
@@ -248,7 +272,7 @@ export async function generateDocx(data: ResumeData): Promise<void> {
         achievementSection.push(
             new Paragraph({
                 bullet: { level: 0 },
-                children: [new TextRun({ text: ach, size: 20, font: CAMBRIA })],
+                children: [new TextRun({ text: ach, size: 20, font: CALIBRI })],
                 spacing: { after: 40 },
             })
         );

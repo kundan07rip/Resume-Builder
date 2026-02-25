@@ -6,12 +6,12 @@ export async function generatePdf(data: ResumeData): Promise<void> {
 
     const element = document.createElement('div');
     element.innerHTML = `
-        <div style="font-family: Arial, sans-serif; padding: 40px; color: #000; width: 800px; margin: 0 auto; line-height: 1.5; background: white;">
+        <div style="font-family: Calibri, sans-serif; padding: 40px; color: #000; width: 800px; margin: 0 auto; line-height: 1.5; background: white;">
             <!-- Header -->
             <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px;">
                 <div>
-                    <h1 style="font-size: 32px; font-weight: bold; margin: 0 0 10px 0; color: #000;">${personalInfo.name || 'Your Name'}</h1>
-                    <div style="font-size: 14px; color: #333;">
+                    <h1 style="font-family: Cambria, serif; font-size: 32px; font-weight: bold; margin: 0 0 10px 0; color: #000;">${personalInfo.name || 'Your Name'}</h1>
+                    <div style="font-size: 13px; color: #333;">
                         ${personalInfo.location ? `<span>${personalInfo.location}</span>` : ''}
                         ${personalInfo.email ? `${personalInfo.location ? ' | ' : ''}<a href="mailto:${personalInfo.email}" style="color: #0563C1; text-decoration: none;">${personalInfo.email}</a>` : ''}
                         ${personalInfo.phone ? ` | <span>${personalInfo.phone}</span>` : ''}
@@ -23,28 +23,28 @@ export async function generatePdf(data: ResumeData): Promise<void> {
                         ${personalInfo.github ? `<a href="${personalInfo.github}" style="color: #0563C1; text-decoration: none;">GitHub</a>` : ''}
                     </div>` : ''}
                 </div>
-                ${personalInfo.photoBuffer ? `<img id="profile-img" src="" style="width: 80px; height: 100px; object-fit: cover; display: none;" />` : ''}
+                ${personalInfo.photoBuffer ? `<img id="profile-img" src="" style="width: 85px; height: 110px; border-radius: 4px; object-fit: cover; display: none;" />` : ''}
             </div>
 
             <!-- Summary -->
             ${summary ? `
-            <div style="margin-bottom: 20px;">
-                <h2 style="font-size: 18px; font-weight: bold; border-bottom: 1px solid #000; text-transform: uppercase; margin-bottom: 10px; padding-bottom: 4px;">Summary</h2>
-                <p style="font-size: 14px; margin: 0;">${summary}</p>
+            <div style="margin-bottom: 15px;">
+                <h2 style="font-family: Cambria, serif; font-size: 18px; font-weight: bold; border-bottom: 1px solid #000; text-transform: uppercase; margin-bottom: 8px; padding-bottom: 2px;">Summary</h2>
+                <p style="font-size: 13px; margin: 0;">${summary}</p>
             </div>
             ` : ''}
 
             <!-- Education -->
             ${education.some(e => e.institution || e.degree) ? `
-            <div style="margin-bottom: 20px;">
-                <h2 style="font-size: 18px; font-weight: bold; border-bottom: 1px solid #000; text-transform: uppercase; margin-bottom: 10px; padding-bottom: 4px;">Education</h2>
+            <div style="margin-bottom: 15px;">
+                <h2 style="font-family: Cambria, serif; font-size: 18px; font-weight: bold; border-bottom: 1px solid #000; text-transform: uppercase; margin-bottom: 8px; padding-bottom: 2px;">Education</h2>
                 ${education.map(edu => (edu.institution || edu.degree) ? `
-                <div style="margin-bottom: 10px;">
-                    <div style="display: flex; justify-content: space-between; font-size: 14px;">
-                        <strong>${edu.institution || ''}${edu.degree ? `, ${edu.degree}` : ''}</strong>
+                <div style="margin-bottom: 8px;">
+                    <div style="display: flex; justify-content: space-between; font-size: 13px;">
+                        <strong><span style="font-family: Cambria, serif; font-size: 14px;">${edu.institution || ''}</span>${edu.degree ? `, ${edu.degree}` : ''}</strong>
                         <span>${edu.year || ''}</span>
                     </div>
-                    ${edu.score ? `<div style="font-size: 14px; margin-top: 2px;">CGPA/Percentage: ${edu.score}</div>` : ''}
+                    ${edu.score ? `<div style="font-size: 13px; margin-top: 1px;">CGPA/Percentage: ${edu.score}</div>` : ''}
                 </div>
                 ` : '').join('')}
             </div>
@@ -52,11 +52,11 @@ export async function generatePdf(data: ResumeData): Promise<void> {
 
             <!-- Skills -->
             ${skills.some(s => s.category || s.items) ? `
-            <div style="margin-bottom: 20px;">
-                <h2 style="font-size: 18px; font-weight: bold; border-bottom: 1px solid #000; text-transform: uppercase; margin-bottom: 10px; padding-bottom: 4px;">Skills</h2>
-                <div style="font-size: 14px;">
+            <div style="margin-bottom: 15px;">
+                <h2 style="font-family: Cambria, serif; font-size: 18px; font-weight: bold; border-bottom: 1px solid #000; text-transform: uppercase; margin-bottom: 8px; padding-bottom: 2px;">Skills</h2>
+                <div style="font-size: 13px;">
                     ${skills.map(skill => (skill.category || skill.items) ? `
-                    <div style="margin-bottom: 5px;"><strong>${skill.category}:</strong> ${skill.items}</div>
+                    <div style="margin-bottom: 4px;"><strong style="font-family: Cambria, serif; font-size: 14px;">${skill.category}:</strong> ${skill.items}</div>
                     ` : '').join('')}
                 </div>
             </div>
@@ -64,16 +64,16 @@ export async function generatePdf(data: ResumeData): Promise<void> {
 
             <!-- Projects -->
             ${projects.some(p => p.title) ? `
-            <div style="margin-bottom: 20px;">
-                <h2 style="font-size: 18px; font-weight: bold; border-bottom: 1px solid #000; text-transform: uppercase; margin-bottom: 10px; padding-bottom: 4px;">Projects</h2>
+            <div style="margin-bottom: 15px;">
+                <h2 style="font-family: Cambria, serif; font-size: 18px; font-weight: bold; border-bottom: 1px solid #000; text-transform: uppercase; margin-bottom: 8px; padding-bottom: 2px;">Projects</h2>
                 ${projects.map(proj => proj.title ? `
-                <div style="margin-bottom: 15px;">
-                    <div style="display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 5px;">
-                        <strong>${proj.title}</strong>
+                <div style="margin-bottom: 12px;">
+                    <div style="display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 4px;">
+                        <strong style="font-family: Cambria, serif; font-size: 14px;">${proj.title}</strong>
                         ${proj.link ? `<a href="${proj.link}" style="color: #0563C1; text-decoration: none;">LINK</a>` : ''}
                     </div>
-                    <ul style="margin: 0; padding-left: 20px; font-size: 14px;">
-                        ${proj.bullets.map(b => b.trim() ? `<li style="margin-bottom: 3px;">${b}</li>` : '').join('')}
+                    <ul style="margin: 0; padding-left: 18px; font-size: 13px;">
+                        ${proj.bullets.map(b => b.trim() ? `<li style="margin-bottom: 2px;">${b}</li>` : '').join('')}
                     </ul>
                 </div>
                 ` : '').join('')}
@@ -82,20 +82,20 @@ export async function generatePdf(data: ResumeData): Promise<void> {
 
             <!-- Certifications -->
             ${certifications.some(c => c.trim()) ? `
-            <div style="margin-bottom: 20px;">
-                <h2 style="font-size: 18px; font-weight: bold; border-bottom: 1px solid #000; text-transform: uppercase; margin-bottom: 10px; padding-bottom: 4px;">Certifications</h2>
-                <ul style="margin: 0; padding-left: 20px; font-size: 14px;">
-                    ${certifications.map(c => c.trim() ? `<li style="margin-bottom: 3px;">${c}</li>` : '').join('')}
+            <div style="margin-bottom: 15px;">
+                <h2 style="font-family: Cambria, serif; font-size: 18px; font-weight: bold; border-bottom: 1px solid #000; text-transform: uppercase; margin-bottom: 8px; padding-bottom: 2px;">Certifications</h2>
+                <ul style="margin: 0; padding-left: 18px; font-size: 13px;">
+                    ${certifications.map(c => c.trim() ? `<li style="margin-bottom: 2px;">${c}</li>` : '').join('')}
                 </ul>
             </div>
             ` : ''}
 
             <!-- Achievements -->
             ${achievements.some(a => a.trim()) ? `
-            <div style="margin-bottom: 20px;">
-                <h2 style="font-size: 18px; font-weight: bold; border-bottom: 1px solid #000; text-transform: uppercase; margin-bottom: 10px; padding-bottom: 4px;">Achievements</h2>
-                <ul style="margin: 0; padding-left: 20px; font-size: 14px;">
-                    ${achievements.map(a => a.trim() ? `<li style="margin-bottom: 3px;">${a}</li>` : '').join('')}
+            <div style="margin-bottom: 15px;">
+                <h2 style="font-family: Cambria, serif; font-size: 18px; font-weight: bold; border-bottom: 1px solid #000; text-transform: uppercase; margin-bottom: 8px; padding-bottom: 2px;">Achievements</h2>
+                <ul style="margin: 0; padding-left: 18px; font-size: 13px;">
+                    ${achievements.map(a => a.trim() ? `<li style="margin-bottom: 2px;">${a}</li>` : '').join('')}
                 </ul>
             </div>
             ` : ''}
