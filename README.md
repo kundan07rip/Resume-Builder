@@ -1,36 +1,67 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🎓 Poornima University — AI Resume Builder
 
-## Getting Started
+![Poornima Theme Applied](C:\Users\Kundan\.gemini\antigravity\brain\aedbbe98-d7bb-45b1-9b99-2819c94f41c7\poornima_redesign_verify_1772000811177.png)
 
-First, run the development server:
+A modern, fast, and secure student resume builder specifically designed for **Poornima University** students. Built with Next.js, React, and fully themed to match the official Poornima University design system.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## ✨ Features
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- **🏛️ Official PU Theme:** Exact color matching (Navy & Gold), typography, and layout of the official Poornima University portal.
+- **🤝 Partner Integrated:** Features the official Rajasthan Royals partner logo.
+- **⚡ AI Text Enhancement:** Built-in AI grammar and vocabulary polish for professional summaries and project bullets, powered by Groq API (or seamless offline fallback).
+- **📝 Instant `.docx` Export:** Generates perfectly formatted, ATS-friendly Word documents natively in the browser without server round-trips.
+- **📱 Fully Responsive:** Works perfectly on desktop, tablet, and mobile browsers.
+- **🔒 Privacy First:** 100% client-side rendering. Personal data is never stored on a database; everything remains in your local browser until you download the document.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 🛠️ Tech Stack
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- **Framework:** [Next.js 14](https://nextjs.org/) (App Router)
+- **Library:** [React 19](https://react.dev/)
+- **Styling:** Vanilla CSS (Custom Design System tokens)
+- **Document Generation:** [docx](https://docx.js.org/)
+- **Icons:** [Lucide React](https://lucide.dev/)
+- **Language:** TypeScript
 
-## Learn More
+## 🚀 Getting Started
 
-To learn more about Next.js, take a look at the following resources:
+To run the application locally on your machine:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com/kundan07rip/Resume-Builder.git
+   cd Resume-Builder
+   ```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+2. **Install dependencies:**
+   ```bash
+   npm install
+   ```
 
-## Deploy on Vercel
+3. **Start the development server:**
+   ```bash
+   npm run dev
+   ```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+4. **Open in browser:**
+   Navigate to [http://localhost:3000](http://localhost:3000)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 🤖 AI Enhancement Setup (Optional)
+
+The application features an AI text polisher. By default, it will gracefully fall back to a basic local enhancement if no API key is provided. To enable the smart AI:
+
+1. Get a free API key from [Groq Console](https://console.groq.com/).
+2. Create a `.env.local` file in the root directory.
+3. Add your key:
+   ```env
+   GROQ_API_KEY=gsk_your_api_key_here
+   ```
+
+*(Alternatively, users can input their own Google AI Studio key directly in the UI modal if deployed publicly).*
+
+## 📦 Deployment
+
+This project is optimized for a zero-configuration deployment to [Vercel](https://vercel.com).
+Simply connect this GitHub repository to Vercel and it will deploy instantly. Don't forget to add your `GROQ_API_KEY` to Vercel's Environment Variables if you are using one.
+
+---
+*Built for the students of Poornima University.*
