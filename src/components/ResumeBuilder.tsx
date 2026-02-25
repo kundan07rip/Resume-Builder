@@ -7,6 +7,7 @@ import {
 import ApiKeyModal from './ApiKeyModal';
 import { enhanceText, hasStoredApiKey } from '@/lib/aiEnhance';
 import { generateDocx } from '@/lib/docxGenerator';
+import { generatePdf } from '@/lib/pdfGenerator';
 import type { PersonalInfo, Education, SkillCategory, Project, ResumeData } from '@/lib/types';
 
 export type { PersonalInfo, Education, SkillCategory, Project, ResumeData };
@@ -105,7 +106,7 @@ export default function ResumeBuilder() {
     const [showApiModal, setShowApiModal] = useState(false);
     const [apiKeyCb, setApiKeyCb] = useState<((k: string) => void) | null>(null);
     const [localCb, setLocalCb] = useState<(() => void) | null>(null);
-    const [generating, setGenerating] = useState(false);
+    const [generating, setGenerating] = useState<'docx' | 'pdf' | null>(null);
     const photoInputRef = useRef<HTMLInputElement>(null);
 
     useReveal();
@@ -168,12 +169,20 @@ export default function ResumeBuilder() {
     function onApiKeySaved(k: string) { setShowApiModal(false); apiKeyCb?.(k); setApiKeyCb(null); setLocalCb(null); }
     function onUseLocal() { setShowApiModal(false); localCb?.(); setApiKeyCb(null); setLocalCb(null); }
 
-    // Download
-    async function handleDownload() {
-        setGenerating(true);
+    // Download Word
+    async function handleDownloadDocx() {
+        setGenerating('docx');
         try { await generateDocx(data); }
-        catch (e) { alert('Could not generate file: ' + (e instanceof Error ? e.message : e)); }
-        finally { setGenerating(false); }
+        catch (e) { alert('Could not generate Word file: ' + (e instanceof Error ? e.message : e)); }
+        finally { setGenerating(null); }
+    }
+
+    // Download PDF
+    async function handleDownloadPdf() {
+        setGenerating('pdf');
+        try { await generatePdf(data); }
+        catch (e) { alert('Could not generate PDF file: ' + (e instanceof Error ? e.message : e)); }
+        finally { setGenerating(null); }
     }
 
     return (
@@ -382,13 +391,28 @@ export default function ResumeBuilder() {
 
             {/* ── DOWNLOAD ── */}
             <div style={{ textAlign: 'center', paddingTop: '1.5rem', paddingBottom: '1rem' }} className="reveal">
-                <button className="pu-download-btn" onClick={handleDownload} disabled={generating}>
-                    <Download size={16} />
-                    {generating ? 'Generating…' : 'Download Resume (.docx)'}
-                </button>
-                <p style={{ marginTop: '0.6rem', fontSize: '0.72rem', color: 'var(--pu-text-3)' }}>
-                    Formatted Word document · Ready to send to recruiters
-                </p>
+                <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center' }}>
+                    <div style={{ flex: 1, maxWidth: '240px' }}>
+                        <button className="pu-download-btn" style={{ width: '100%' }} onClick={handleDownloadDocx} disabled={generating !== null}>
+                            <Download size={16} />
+                            {generating === 'docx' ? 'Generating…' : 'Download Word'}
+                        </button>
+                        <p style={{ marginTop: '0.5rem', fontSize: '0.7rem', color: 'var(--pu-text-3)', lineHeight: 1.4 }}>
+                            Editable format.<br />
+                            <span style={{ color: '#F59E0B' }}>Lower ATS compatibility</span>
+                        </p>
+                    </div>
+                    <div style={{ flex: 1, maxWidth: '240px' }}>
+                        <button className="pu-download-btn" onClick={handleDownloadPdf} disabled={generating !== null} style={{ backgroundColor: '#EF4444', width: '100%' }}>
+                            <Download size={16} />
+                            {generating === 'pdf' ? 'Generating…' : 'Download PDF'}
+                        </button>
+                        <p style={{ marginTop: '0.5rem', fontSize: '0.7rem', color: 'var(--pu-text-3)', lineHeight: 1.4 }}>
+                            Fixed layout.<br />
+                            <span style={{ color: '#10B981' }}>Higher ATS compatibility</span>
+                        </p>
+                    </div>
+                </div>
             </div>
         </>
     );
