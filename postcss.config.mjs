@@ -1,7 +1,6 @@
 const config = {
   plugins: {
-    "@tailwindcss/postcss": {},
+    // Tailwind disabled — using pure CSS in globals.css
   },
 };
-
 export default config;
