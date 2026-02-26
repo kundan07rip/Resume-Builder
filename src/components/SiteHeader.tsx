@@ -12,11 +12,13 @@ export default function SiteHeader() {
                     />
                 </div>
                 <div className="logo-divider" />
-                <img
-                    src="/poornima-logo.png"
-                    alt="Poornima University"
-                    style={{ height: '52px', objectFit: 'contain' }}
-                />
+                <a href="https://www.poornimauniversity.edu.in/" target="_blank" rel="noopener noreferrer">
+                    <img
+                        src="/poornima-logo.png"
+                        alt="Poornima University"
+                        style={{ height: '52px', objectFit: 'contain' }}
+                    />
+                </a>
             </div>
         </header>
     );
