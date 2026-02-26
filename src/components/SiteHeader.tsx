@@ -12,7 +12,7 @@ export default function SiteHeader() {
                     />
                 </div>
                 <div className="logo-divider" />
-                <a href="https://www.poornimauniversity.edu.in/" target="_blank" rel="noopener noreferrer">
+                <a href="https://www.poornima.edu.in/" target="_blank" rel="noopener noreferrer">
                     <img
                         src="/poornima-logo.png"
                         alt="Poornima University"
